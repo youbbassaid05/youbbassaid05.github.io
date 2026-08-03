@@ -1,0 +1,191 @@
+[
+  {
+    "id": 1,
+    "slug": "annotation-tool",
+    "title": "Video Annotation Tool",
+    "description": "A desktop application for annotating videos, extracting pose data, and preparing datasets for machine learning.",
+    "category": "Desktop App",
+    "type": "Desktop App",
+    "overview": "A desktop application designed to simplify the creation of high-quality machine learning datasets. It enables users to annotate actions in videos, automatically extract human poses using YOLOv8x-Pose, and generate standardized outputs ready for model training.",
+    "technologies": [
+      "Python",
+      "OpenCV",
+      "YOLOv8x-Pose"
+    ],
+    "features": [
+      "Annotate action start and end frames",
+      "Assign action labels to video segments",
+      "Export annotations in a standardized format",
+      "Split videos into labeled clips",
+      "Automatically extract human pose keypoints"
+    ],
+    "url": "",
+    "github": "https://github.com/youbBassaid/Annotation-Toll.git",
+    "image": "/images/projects/annotation-tool/cover.jpg",
+    "status": "Completed",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "slug": "landing-page",
+    "title": "Landing Page",
+    "description": "A responsive landing page built to present a product clearly and guide visitors toward action.",
+    "category": "Website",
+    "type": "Website",
+    "overview": "This website focuses on a clean first impression, responsive sections, and a clear call to action for visitors.",
+    "technologies": ["React", "TypeScript", "Bootstrap", "Firebase"],
+    "features": [
+      "Responsive layout for desktop and mobile",
+      "Hero section with strong product messaging",
+      "Reusable sections for content and calls to action"
+    ],
+    "url": "https://landing-3a4ae.web.app/",
+    "github": "",
+    "image": "/Landing.png",
+    "status": "completed",
+    "featured": false
+  },
+  {
+  "id": 8,
+  "slug": "rayclean",
+  "title": "RayClean",
+  "description": "A mobile application for managing and browsing a cleaning products catalog.",
+  "category": "App",
+  "type": "Mobile App",
+  "overview": "A mobile application developed for RayClean to showcase its cleaning product catalog. Users can browse products with images, prices, and available variants, while administrators can efficiently manage users, products, and categories through an intuitive interface.",
+  "technologies": [
+    "Flutter",
+    "Laravel"
+  ],
+  "features": [
+    "Browse the product catalog with images and pricing",
+    "Filter products by brand and category",
+    "Manage users and user roles",
+    "Add, edit, and remove products",
+    "Organize products by categories and brands"
+  ],
+  "url": "",
+  "github": "",
+  "image": "/images/projects/Rayclean/cover.jpg",
+  "status": "Completed",
+  "featured": false
+},
+{
+  "id": 9,
+  "slug": "ceal",
+  "title": "CEAL Website",
+  "description": "A modern website developed for a student organization to showcase its activities, news, events, and regional offices.",
+  "category": "Website",
+  "type": "Website",
+  "overview": "A responsive website built for CEAL, a student organization, to strengthen its online presence. The platform allows visitors to explore the organization's latest news, upcoming events, achievements, statistics, and regional (wilaya) offices, while providing administrators with an easy way to manage and publish content.",
+  "technologies": [
+    "Laravel",
+    "React",
+    "Bootstrap"
+  ],
+  "features": [
+    "Publish and manage news articles",
+    "Create and manage events",
+    "Display organization statistics",
+    "Show regional (wilaya) offices",
+    "Responsive design for desktop and mobile",
+    "Content management dashboard"
+  ],
+  "url": "https://ceal-org.com/",
+  "github": "",
+  "image": "/images/projects/ceal/cover.jpg",
+  "status": "Completed",
+  "featured": false
+},
+{
+  "id": 10,
+  "slug": "autism-stimming-detection",
+  "title": "Autism Stimming Detection",
+  "description": "An AI-powered system for automatically detecting and classifying stereotypical stimming behaviors from video using human pose estimation.",
+  "category": "AI Model",
+  "type": "AI Model",
+  "overview": "A deep learning system developed to detect Autism Spectrum Disorder (ASD) stimming behaviors from unconstrained video recordings. The pipeline uses YOLOv8x-Pose to extract human skeletal keypoints, preserving privacy by avoiding facial information, and classifies each video into one of four classes: Arm Flapping, Head Banging, Spinning, or Neutral. The project was developed as part of my Master's thesis and focuses on providing a scalable, non-invasive approach for early ASD screening.",
+  "technologies": [
+    "Python",
+    "PyTorch",
+    "YOLOv8x-Pose",
+    "OpenCV",
+    "NumPy",
+    "Pandas"
+  ],
+  "features": [
+    "Detects four behavior classes: Arm Flapping, Head Banging, Spinning, and Neutral",
+    "Privacy-preserving skeletal motion analysis using YOLOv8x-Pose",
+    "Deep learning-based temporal behavior classification",
+    "Automatic pose extraction from unconstrained videos",
+    "Designed for early Autism Spectrum Disorder (ASD) screening",
+    "Supports real-world video recordings with varying environments"
+  ],
+  "url": "",
+  "github": "",
+  "image": "/images/projects/autism-stimming-detection/cover.jpg",
+  "status": "Completed",
+  "featured": true
+},
+{
+  "id": 11,
+  "slug": "neuromove",
+  "title": "NeuroMove",
+  "description": "A mobile application that integrates an AI model to analyze videos and detect autism-related stimming behaviors.",
+  "category": "App",
+  "type": "AI-Powered Mobile Application",
+  "overview": "NeuroMove is a cross-platform mobile application that connects to an AI-powered backend for Autism Spectrum Disorder (ASD) stimming detection. Users can record videos directly within the app or upload existing recordings for analysis. The application processes each video using a deep learning model and presents detailed classification results through an intuitive dashboard. It also allows users to generate PDF reports and supports multiple languages for improved accessibility.",
+  "technologies": [
+    "Flutter",
+    "Laravel",
+    "Python",
+    "PyTorch",
+    "YOLOv8x-Pose",
+    "MySQL"
+  ],
+  "features": [
+    "Record videos directly from the app for AI analysis",
+    "Upload existing videos for processing",
+    "AI-powered detection of autism-related stimming behaviors",
+    "Interactive dashboard with analysis history and insights",
+    "Detailed results screen with predicted behavior",
+    "Export analysis reports to PDF",
+    "Secure backend integration using Laravel APIs",
+    "Multi-language support",
+    "Responsive and user-friendly interface"
+  ],
+  "url": "",
+  "github": "",
+  "image": "/images/projects/neuromove/cover.jpg",
+  "status": "Completed",
+  "featured": true
+},
+{
+  "id": 12,
+  "slug": "smart-palm-pollination",
+  "title": "Smart Palm Pollination AI",
+  "description": "An AI-powered computer vision system that enables autonomous drones to detect date palm trees and opened female inflorescences for precision pollination.",
+  "category": "AI Model",
+  "type": "AI Model",
+  "overview": "A computer vision model developed to assist autonomous drones in precision date palm pollination. The system detects palm trees and identifies opened female inflorescences, allowing the drone to accurately navigate to the target and perform pollination. By automating the detection process, the project aims to improve pollination efficiency, reduce manual labor, and support smart agriculture applications.",
+  "technologies": [
+    "Python",
+    "PyTorch",
+    "YOLOv8",
+    "OpenCV"
+  ],
+  "features": [
+    "Detects date palm trees in real-world environments",
+    "Identifies opened female inflorescences ready for pollination",
+    "Provides target locations for autonomous drone navigation",
+    "Optimized for precision agriculture applications",
+    "Supports real-time object detection",
+    "Designed to reduce manual pollination effort and improve efficiency"
+  ],
+  "url": "",
+  "github": "",
+  "image": "/images/projects/smart-palm-pollination/cover.jpg",
+  "status": "Completed",
+  "featured": true
+}
+]

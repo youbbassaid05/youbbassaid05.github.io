@@ -1,0 +1,26 @@
+[
+  {
+    "img": "/images/testimonials/testimonial-1.jpg",
+    "name": "John Doe",
+    "role": "ML Research Lead",
+    "text": "Bassaid built an annotation tool that transformed how we prepare our video datasets. The pose extraction and automatic clip splitting saved us weeks of manual work."
+  },
+  {
+    "img": "/images/testimonials/testimonial-2.jpg",
+    "name": "Jane Doe",
+    "role": "Data Science Manager",
+    "text": "His understanding of computer vision and data pipelines is outstanding. The annotation format he designed integrated perfectly with our training workflow."
+  },
+  {
+    "img": "/images/testimonials/testimonial-3.jpg",
+    "name": "John Smith",
+    "role": "Product Manager",
+    "text": "Reliable, autonomous, and technically sharp. From designing the interface to training the models, he delivered exactly what we needed on time."
+  },
+  {
+    "img": "/images/testimonials/brahimamine.png",
+    "name": "Brahim Amine Dabouz",
+    "role": "CFO, Rayclean",
+    "text": "He is a professional and he always provides excellent treatment and care."
+  }
+]
