@@ -4,6 +4,7 @@ import projectsData from "../json/Projects.json";
 import { useState } from "react";
 import Project from "../components/Home/Project";
 import "../components/Projects/filter-buttons.css";
+import "./Projects.css";
 
 const Projects = () => {
   const [filter, setFilter] = useState("all");
@@ -77,7 +78,7 @@ const Projects = () => {
           <div className="row">
             {filteredProjects.map((project, index) => (
               <motion.div
-                className="col-md-4 mb-4"
+                className="col-sm-4 col-md-4 mb-4"
                 key={project.id}
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
