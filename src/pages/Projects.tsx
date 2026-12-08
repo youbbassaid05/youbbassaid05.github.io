@@ -6,10 +6,22 @@ import Project from "../components/Home/Project";
 import "../components/Projects/filter-buttons.css";
 import "./Projects.css";
 
+const CATEGORIES = [
+  { label: "All", value: "all" },
+  { label: "AI Models", value: "AI Model" },
+  { label: "Apps", value: "App" },
+  { label: "Websites", value: "Website" },
+  { label: "Desktop Apps", value: "Desktop App" },
+];
+
 const Projects = () => {
   const [filter, setFilter] = useState("all");
 
-  // Filter projects based on selected category
+  const getCategoryCount = (value: string) =>
+    value === "all"
+      ? projectsData.length
+      : projectsData.filter((project) => project.category === value).length;
+
   const filteredProjects =
     filter === "all"
       ? projectsData
@@ -19,80 +31,65 @@ const Projects = () => {
     <>
       <Header />
 
-      <div className="container">
-        <div className="filter-buttons my-4">
-          <button
-            className={`btn ${
-              filter === "all" ? "btn-primary" : "btn-outline-primary"
-            } me-2`}
-            onClick={() => setFilter("all")}
-          >
-            All
-          </button>
-          <button
-            className={`btn ${
-              filter === "Website" ? "btn-primary" : "btn-outline-primary"
-            } me-2`}
-            onClick={() => setFilter("Website")}
-          >
-            Websites
-          </button>
-          <button
-            className={`btn ${
-              filter === "App" ? "btn-primary" : "btn-outline-primary"
-            } me-2`}
-            onClick={() => setFilter("App")}
-          >
-            Apps
-          </button>
-<button
-            className={`btn ${
-              filter === "AI Model" ? "btn-primary" : "btn-outline-primary"
-            } me-2`}
-            onClick={() => setFilter("AI Model")}
-          >
-            AI Models
-          </button>
-          <button
-            className={`btn ${
-              filter === "Desktop App" ? "btn-primary" : "btn-outline-primary"
-            } me-2`}
-            onClick={() => setFilter("Desktop App")}
-          >
-            Desktop Apps
-          </button>
-        </div>
-      </div>
-
       <section className="projects-page">
         <div className="container">
           <motion.h2
-            className="section-title mt-3"
+            className="section-title"
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            My Projects
+            Explore All Work
           </motion.h2>
+
+          <div className="filter-buttons-wrap">
+            <div className="filter-buttons">
+              {CATEGORIES.map((category) => (
+                <button
+                  key={category.value}
+                  type="button"
+                  className={`btn ${
+                    filter === category.value
+                      ? "btn-primary"
+                      : "btn-outline-primary"
+                  }`}
+                  onClick={() => setFilter(category.value)}
+                >
+                  <span>{category.label}</span>
+                  <span className="filter-count">
+                    {getCategoryCount(category.value)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="row">
             {filteredProjects.map((project, index) => (
               <motion.div
-                className="col-sm-4 col-md-4 mb-4"
+                className="col-12 col-md-6 col-lg-4 mb-4"
                 key={project.id}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
               >
                 <Project
                   title={project.title}
                   image={project.image}
                   description={project.description}
                   slug={project.slug}
+                  category={project.category}
+                  technologies={project.technologies}
                 />
               </motion.div>
             ))}
           </div>
+
+          {filteredProjects.length === 0 && (
+            <p className="text-center text-muted py-5">
+              No projects found in this category.
+            </p>
+          )}
         </div>
       </section>
     </>

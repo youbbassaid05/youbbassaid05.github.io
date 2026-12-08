@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 import Project from "./Project";
 import projectsData from "../../json/Projects.json";
 import { Link } from "react-router-dom";
+import { getProjectsPath } from "../../utils/routeCrypto";
 
 const Projects = () => {
+  const latestProjects = projectsData.slice(-6);
+
   return (
     <section id="projects" className="projects">
       <div className="container">
@@ -17,9 +20,9 @@ const Projects = () => {
         </motion.h2>
 
         <div className="row">
-          {projectsData.map((project, index) => (
+          {latestProjects.map((project, index) => (
             <motion.div
-              className="col-sm-4"
+              className="col-12 col-md-6 col-lg-4 mb-4"
               key={project.id}
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -41,7 +44,7 @@ const Projects = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.8 }}
         >
-          <Link to="/projects" className="btn btn-primary">
+          <Link to={getProjectsPath()} className="btn btn-primary">
             View More Projects
           </Link>
         </motion.div>

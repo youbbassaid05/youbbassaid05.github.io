@@ -1,6 +1,21 @@
 import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ExternalLink,
+  Github,
+} from "lucide-react";
 import projectsData from "../json/Projects.json";
+import {
+  getProjectDetailsPath,
+  getProjectsPath,
+} from "../utils/routeCrypto";
 import "./ProjectDetails.css";
+
+interface ProjectDetailsProps {
+  slug?: string;
+}
 
 const getTypeLabel = (type: string) => {
   if (type === "AI Model") {
@@ -10,37 +25,54 @@ const getTypeLabel = (type: string) => {
   return "Main Features";
 };
 
-const ProjectDetails = () => {
-  const { slug } = useParams();
-  const project = projectsData.find((item) => item.slug === slug);
+const ProjectDetails = ({ slug: propSlug }: ProjectDetailsProps) => {
+  const { slug: paramSlug } = useParams();
+  const slug = propSlug ?? paramSlug;
+  const projectsPath = getProjectsPath();
+  const currentIndex = projectsData.findIndex((item) => item.slug === slug);
+  const project = currentIndex >= 0 ? projectsData[currentIndex] : undefined;
 
   if (!project) {
     return (
       <main className="project-details-page">
-        <div className="container project-not-found">
-          <p className="project-type">Project not found</p>
-          <h1>We could not find this project.</h1>
-          <Link to="/projects" className="btn btn-primary">
-            Back to Projects
-          </Link>
+        <div className="container project-not-found-wrap">
+          <div className="project-not-found">
+            <p className="project-type-badge">Project not found</p>
+            <h1>We could not find this project.</h1>
+            <Link to={projectsPath} className="btn btn-primary">
+              Back to Projects
+            </Link>
+          </div>
         </div>
       </main>
     );
   }
 
+  const prevProject =
+    currentIndex > 0 ? projectsData[currentIndex - 1] : null;
+
+  const formattedStatus = project.status
+    ? project.status.charAt(0).toUpperCase() + project.status.slice(1)
+    : "Completed";
+
   return (
     <main className="project-details-page">
-      <section className="project-details-hero hero-container">
+      <section className="project-details-hero">
         <img className="hero-bg" src="/project-cover.jpg" alt="" />
         <div className="container">
-          <div className="project-details-shell">
-            <Link to="/projects" className="project-back-link">
-              Back to Projects
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <Link to={projectsPath} className="project-back-link">
+              <ArrowLeft size={16} />
+              <span>Back to Projects</span>
             </Link>
 
             <div className="row align-items-center g-4">
               <div className="col-lg-6">
-                <span className="project-type">{project.type}</span>
+                <span className="project-type-badge">{project.type}</span>
                 <h1>{project.title}</h1>
                 <p className="project-description">{project.description}</p>
 
@@ -52,18 +84,20 @@ const ProjectDetails = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Live Preview
+                      <ExternalLink size={16} />
+                      <span>Live Preview</span>
                     </a>
                   )}
 
                   {project.github && (
                     <a
                       href={project.github}
-                      className="btn btn-outline-primary"
+                      className="btn btn-outline-light"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Source Code
+                      <Github size={16} />
+                      <span>Source Code</span>
                     </a>
                   )}
                 </div>
@@ -79,14 +113,19 @@ const ProjectDetails = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="project-details-content">
         <div className="container">
           <div className="row g-4">
-            <div className="col-lg-7">
+            <motion.div
+              className="col-lg-7"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
               <div className="project-details-panel">
                 <h2>Overview</h2>
                 <p>{project.overview}</p>
@@ -96,13 +135,21 @@ const ProjectDetails = () => {
                 <h2>{getTypeLabel(project.type)}</h2>
                 <ul className="project-feature-list">
                   {project.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
+                    <li key={feature}>
+                      <CheckCircle2 size={18} className="feature-icon" />
+                      <span>{feature}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="col-lg-5">
+            <motion.div
+              className="col-lg-5"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               <div className="project-details-panel">
                 <h2>Project Info</h2>
                 <dl className="project-info-list">
@@ -116,7 +163,13 @@ const ProjectDetails = () => {
                   </div>
                   <div>
                     <dt>Status</dt>
-                    <dd>{project.status ? project.status.charAt(0).toUpperCase() + project.status.slice(1) : "Completed"}</dd>
+                    <dd>
+                      <span className="status-pill">{formattedStatus}</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>{project.technologies.length} Technologies</dd>
                   </div>
                 </dl>
               </div>
@@ -129,8 +182,22 @@ const ProjectDetails = () => {
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
+
+          {prevProject && (
+            <div className="project-pager">
+              <Link
+                to={getProjectDetailsPath(prevProject.slug)}
+                className="project-pager-card"
+              >
+                <span className="pager-label">
+                  <ArrowLeft size={15} /> Previous Project
+                </span>
+                <strong>{prevProject.title}</strong>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     </main>
