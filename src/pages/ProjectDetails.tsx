@@ -7,10 +7,7 @@ import {
   Github,
 } from "lucide-react";
 import projectsData from "../json/Projects.json";
-import {
-  getProjectDetailsPath,
-  getProjectsPath,
-} from "../utils/routeCrypto";
+import { getProjectsPath } from "../utils/routeCrypto";
 import "./ProjectDetails.css";
 
 interface ProjectDetailsProps {
@@ -29,8 +26,7 @@ const ProjectDetails = ({ slug: propSlug }: ProjectDetailsProps) => {
   const { slug: paramSlug } = useParams();
   const slug = propSlug ?? paramSlug;
   const projectsPath = getProjectsPath();
-  const currentIndex = projectsData.findIndex((item) => item.slug === slug);
-  const project = currentIndex >= 0 ? projectsData[currentIndex] : undefined;
+  const project = projectsData.find((item) => item.slug === slug);
 
   if (!project) {
     return (
@@ -47,9 +43,6 @@ const ProjectDetails = ({ slug: propSlug }: ProjectDetailsProps) => {
       </main>
     );
   }
-
-  const prevProject =
-    currentIndex > 0 ? projectsData[currentIndex - 1] : null;
 
   const formattedStatus = project.status
     ? project.status.charAt(0).toUpperCase() + project.status.slice(1)
@@ -185,19 +178,6 @@ const ProjectDetails = ({ slug: propSlug }: ProjectDetailsProps) => {
             </motion.div>
           </div>
 
-          {prevProject && (
-            <div className="project-pager">
-              <Link
-                to={getProjectDetailsPath(prevProject.slug)}
-                className="project-pager-card"
-              >
-                <span className="pager-label">
-                  <ArrowLeft size={15} /> Previous Project
-                </span>
-                <strong>{prevProject.title}</strong>
-              </Link>
-            </div>
-          )}
         </div>
       </section>
     </main>
