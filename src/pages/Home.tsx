@@ -12,7 +12,7 @@ const Home = () => {
       <About />
       <Projects />
       <Skils />
-      <Testemonials />
+      {/* <Testemonials /> */}
       <Contact />
     </>
   );
