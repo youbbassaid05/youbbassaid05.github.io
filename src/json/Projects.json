@@ -33,13 +33,13 @@
     "category": "Website",
     "type": "Website",
     "overview": "This website focuses on a clean first impression, responsive sections, and a clear call to action for visitors.",
-    "technologies": ["React", "TypeScript", "Bootstrap", "Firebase"],
+    "technologies": ["React", "TypeScript", "Bootstrap"],
     "features": [
       "Responsive layout for desktop and mobile",
       "Hero section with strong product messaging",
       "Reusable sections for content and calls to action"
     ],
-    "url": "https://landing-3a4ae.web.app/",
+    "url": "",
     "github": "",
     "image": "/Landing.png",
     "status": "completed",
