@@ -51,7 +51,7 @@ const Hero = () => {
           transition={{ delay: 1.5, duration: 1 }}
         >
           <a href="#contact" className="btn btn-primary m-2">
-            Hire Me
+            Contact Me
           </a>
           <a
             href="/Youb_Bassaid-CV.pdf"

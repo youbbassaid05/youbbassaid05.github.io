@@ -4,12 +4,7 @@ const Footer = () => {
       <div className="container text-center">
         {/* Social Media Icons */}
         <div className="mb-3 d-flex justify-content-center gap-3">
-          <a
-            href="https://x.com/youb_bassaid"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Twitter"
-          >
+          <a href="" target="_blank" rel="noopener noreferrer" title="Twitter">
             <img
               src="/logo-twitter.svg"
               alt="Twitter"
